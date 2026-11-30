@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>极渊大陆设定集</title>
+<style>
+:root{
+  --paper:#f7f2e7; --card:#fffdf8; --ink:#2e251b; --soft:#76654d;
+  --red:#8a2b1f; --rule:#c8b48c; --tint:#f1e9d6;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",serif;
+  font-size:17px;line-height:1.9}
+.page{max-width:920px;margin:0 auto;padding:3em 1.4em 5em}
+.en,.ename{font-family:Georgia,"Times New Roman",serif;font-style:italic;color:var(--soft)}
+
+/* 封面标题 */
+header{text-align:center;border-top:3px double var(--ink);border-bottom:3px double var(--ink);padding:2.2em 0 1.8em;margin-bottom:2.4em}
+header .sub{letter-spacing:.5em;color:var(--soft);font-size:13px}
+header h1{font-size:2.5em;letter-spacing:.3em;margin:.25em 0 .1em;font-weight:700}
+header .orn{color:var(--red);letter-spacing:1em;margin-top:.6em}
+
+/* 地图 */
+figure.map{margin:0 0 2.5em;text-align:center}
+figure.map img{max-width:100%;border:1px solid var(--rule);outline:1px solid var(--rule);outline-offset:5px;background:#fff}
+figure.map figcaption{font-size:13px;color:var(--soft);margin-top:.8em;letter-spacing:.2em}
+
+/* 目录 */
+nav.toc{border:1px solid var(--rule);background:var(--card);padding:1.2em 1.8em;margin-bottom:3em}
+nav.toc .t{text-align:center;letter-spacing:.6em;color:var(--red);margin-bottom:.4em}
+nav.toc ol{margin:0;padding-left:1.4em;columns:2;column-gap:2em}
+nav.toc a{color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--rule)}
+nav.toc a:hover{color:var(--red)}
+
+/* 大章节标题 */
+h2.part{text-align:center;color:var(--red);font-size:1.7em;letter-spacing:.35em;margin:2.5em 0 1.4em}
+h2.part::before,h2.part::after{content:"❦";font-size:.7em;margin:0 .8em;color:var(--rule)}
+
+/* 国家条目 */
+article.nation{background:var(--card);border:1px solid var(--rule);outline:1px solid var(--rule);outline-offset:4px;
+  padding:2em 2.3em;margin:0 0 3.2em}
+article.nation h3{font-size:1.65em;margin:0;letter-spacing:.12em}
+article.nation .ename{display:block;margin-bottom:.4em}
+.label{display:block;font-size:13px;letter-spacing:.4em;color:var(--red);
+  border-bottom:1px solid var(--rule);margin:1.8em 0 .7em;padding-bottom:.15em}
+.geo{background:var(--tint);border-left:3px solid var(--rule);padding:.8em 1.2em;margin:0}
+h4{font-size:1em;color:var(--red);margin:1.3em 0 .3em}
+h5{font-size:.95em;margin:1em 0 .2em;color:var(--ink)}
+p{margin:.4em 0}
+ul,ol{margin:.3em 0;padding-left:1.4em}
+li{margin:.15em 0}
+dl.folk{margin:0}
+dl.folk dt{font-weight:700;color:var(--red);margin-top:.8em}
+dl.folk dd{margin:0 0 0 1.2em}
+.note{color:var(--soft);font-size:.92em}
+
+/* 凡例 */
+.fanli{background:var(--card);border:1px solid var(--rule);padding:1.4em 2em;margin-bottom:2em;font-size:.95em}
+.fanli .t{text-align:center;letter-spacing:.8em;color:var(--red);margin-bottom:.5em}
+
+/* 种族表 */
+table.races{width:100%;border-collapse:collapse;background:var(--card);font-size:.92em;border-top:3px double var(--ink);border-bottom:3px double var(--ink)}
+table.races th{background:var(--tint);color:var(--red);font-weight:700;letter-spacing:.2em;padding:.6em .7em;border-bottom:1px solid var(--ink);text-align:left}
+table.races td{padding:.8em .7em;border-bottom:1px solid var(--rule);vertical-align:top}
+table.races td:first-child{font-weight:700;white-space:nowrap}
+table.races td ul{padding-left:1.1em}
+table.races b{color:var(--red)}
+
+footer{text-align:center;color:var(--soft);font-size:13px;margin-top:4em;letter-spacing:.3em}
+footer::before{content:"— ❦ —";display:block;color:var(--rule);margin-bottom:.6em}
+
+/* 手机 */
+@media (max-width:700px){
+  body{font-size:16px}
+  header h1{font-size:1.9em;letter-spacing:.15em}
+  nav.toc ol{columns:1}
+  article.nation{padding:1.4em 1.2em}
+  table.races,table.races tbody,table.races tr,table.races td{display:block;width:100%}
+  table.races thead{display:none}
+  table.races tr{border-bottom:2px solid var(--rule);padding:.6em 0}
+  table.races td{border:none;padding:.25em .4em}
+  table.races td::before{content:attr(data-l);display:block;font-size:12px;color:var(--soft);letter-spacing:.2em}
+}
+/* 打印 */
+@media print{
+  body{background:#fff}
+  article.nation{break-inside:avoid-page;outline:none}
+  nav.toc{display:none}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <div class="sub">世 界 观 设 定</div>
+  <h1>极渊大陆设定集</h1>
+  <div class="en">The Chronicle of Niflveldi</div>
+  <div class="orn">✦ ✦ ✦</div>
+</header>
+
+<figure class="map">
+  <img src="map.jpg" alt="极渊西域全图" onerror="this.parentNode.style.display='none'">
+  <figcaption>极渊西域全图</figcaption>
+</figure>
+
+<nav class="toc">
+  <div class="t">目录</div>
+  <ol>
+    <li><a href="#demon">魔族主大陆 / 恶魔诸邦</a></li>
+    <li><a href="#graytide">灰潮自由港</a></li>
+    <li><a href="#isles">海布拉希尔群岛</a></li>
+    <li><a href="#hesperus">赫斯珀洛斯王国</a></li>
+    <li><a href="#sanctuary">古誓圣殿国</a></li>
+    <li><a href="#rimegale">凛南公国</a></li>
+    <li><a href="#empire">极渊帝国本土</a></li>
+    <li><a href="#races">种族索引</a></li>
+  </ol>
+</nav>
+
+<!-- ==================== 一、世界观 ==================== -->
+<h2 class="part">一、世界观</h2>
+
+<!-- 恶魔诸邦 -->
+<article class="nation" id="demon">
+  <h3>魔族主大陆 / 恶魔诸邦</h3>
+  <span class="ename">Demon Realms</span>
+
+  <span class="label">地理风貌与气候</span>
+  <p class="geo">在极渊大陆西边，隔着海。从这里去极渊有两条海路：大舰队只能走灰潮，小船可以沿 Uí Bhreasail 群岛跳岛过去。面积很大，比极渊大陆温暖，具体地貌待定。大陆西边和天使的疆域接壤，西线战事常年不停。</p>
+
+  <span class="label">政体与兴亡</span>
+  <h4>【政体】</h4>
+  <p>名义上的共主是魔王路西法（Demon King Lucifer），但他已经沉睡了几百年，由路西法家代为摄政。实权掌握在七大家族（The Seven Great Houses）手中，各家之下又依附着七十二印（The Seventy-Two Seals）的爵位家族。</p>
+  <h4>【七大家族】</h4>
+  <ul>
+    <li><b>路西法家</b> House of Lucifer（傲慢 Pride）：摄政，七家之首。</li>
+    <li><b>撒旦家</b> House of Satan（暴怒 Wrath）：西线主力，对抗天使；家主撒旦是醒着的恶魔里最强的一个。</li>
+    <li><b>玛门家</b> House of Mammon（贪婪 Greed）：掌管商团、钱庄与契约。</li>
+    <li><b>阿斯莫德家</b> House of Asmodeus（色欲 Lust）：掌管宫廷、情报与联姻。</li>
+    <li><b>利维坦家</b> House of Leviathan（嫉妒 Envy）：统领海军与远洋舰队。</li>
+    <li><b>别西卜家</b> House of Beelzebub（暴食 Gluttony）：统领陆军，负责后勤。</li>
+    <li><b>贝尔芬格家</b> House of Belphegor（怠惰 Sloth）：执掌典籍与古史。</li>
+  </ul>
+  <h4>【对外关系】</h4>
+  <p>古魔是恶魔里最古老的一支，但早已衰微。诸邦不再说古魔原生语，把赫斯珀洛斯看作守着旧礼的活化石，敬而远之。</p>
+  <p>赫斯珀洛斯王国（Hesperus）被侵占时，诸邦各有各的理由不出手：撒旦家的主力被西线的天使拖住；玛门家不想断了财路；路西法家乐得看着昏星落下；利维坦家是唯一主张出兵的，却没人响应。等到蓝封锁灰潮、夺下 Uí Bhreasail，两条海路都断了，诸邦也就顺势袖手旁观。</p>
+
+  <span class="label">种族分布</span>
+  <h4>【统治阶层】</h4>
+  <ul>
+    <li>七大家族：七位始祖大恶魔的后裔，各自统治一片领地，相当于七个诸侯国的王室</li>
+    <li>七十二印爵位家族：依附在七大家族之下的贵族，有王、公爵、侯爵、伯爵等爵位，替大家族领兵、治地</li>
+    <li>统治阶层大多带有堕天使血统，少数是血脉极强的原生大恶魔（如利维坦家）</li>
+    <li>七十二印举例：巴尔 Bael、贝利尔 Belial（路西法家）；亚蒙 Amon（撒旦家大将）；威沛 Vepar、佛卡洛 Focalor（利维坦家海军将领）</li>
+  </ul>
+  <h4>【主体：恶魔各支系】</h4>
+  <p>各支系是种族，不是家族。每个家族的领地上都有某几种恶魔特别多，也是这个家族军队和臣民的主力。</p>
+  <h5>〔路西法家领地 · 傲慢〕</h5>
+  <ul><li>堕天使 Fallen Angels：王庭的核心，人数最少，地位最高</li></ul>
+  <h5>〔撒旦家领地 · 暴怒〕</h5>
+  <ul>
+    <li>炎魔 Flame Demon：西线冲锋的主力，身覆烈焰，生性好战</li>
+    <li>地狱犬 Hellhound：战场上的猎犬与坐骑，三头的地狱犬 Cerberus 是其中的王种</li>
+  </ul>
+  <h5>〔玛门家领地 · 贪婪〕</h5>
+  <ul>
+    <li>角魔 Horned Demon：契约官、律法官，负责签约和执行条款</li>
+    <li>使魔 Familiar：与凡人或术士立约的小恶魔，靠契约换取寿命、灵魂或财宝</li>
+  </ul>
+  <h5>〔阿斯莫德家领地 · 色欲〕</h5>
+  <ul>
+    <li>魅魔 Succubus / 淫梦魔 Incubus：以魅惑为武器，充当宫廷密探和联姻的棋子</li>
+    <li>莉莉姆 Lilim：莉莉丝的子嗣，美貌、高傲，世代与阿斯莫德家通婚</li>
+  </ul>
+  <h5>〔利维坦家领地 · 嫉妒〕</h5>
+  <ul>
+    <li>海魔 Sea Demon：深海种，组成海军的水手与战士</li>
+    <li>拉哈伯 Rahab：远古海龙的后裔，体型巨大，被当作活体战舰</li>
+  </ul>
+  <h5>〔别西卜家领地 · 暴食〕</h5>
+  <ul>
+    <li>贝希摩斯 Behemoth：陆地巨兽，陆军的攻城与运输主力</li>
+    <li>蝇魔 Fly Demon：成群行动，是“苍蝇王”别西卜的眷属，负责侦察和传讯</li>
+    <li>食尸鬼 Ghoul：吞食战场尸骸，负责打扫战场和后勤</li>
+  </ul>
+  <h5>〔贝尔芬格家领地 · 怠惰〕</h5>
+  <ul>
+    <li>影魔 Shadow Demon：守护典籍密库，也负责暗杀</li>
+    <li>魇魔 Mare：压在沉睡者胸口、带来梦魇的恶魔，和“怠惰、沉睡”相合</li>
+  </ul>
+  <h5>〔底层 · 劣魔〕</h5>
+  <ul>
+    <li>小魔 Imp：数量最多的杂役</li>
+    <li>劣魔 Lemure：没有完整意识的低等恶魔，被当作苦力和炮灰</li>
+    <li>劣魔各家都有，别西卜家用得最多</li>
+  </ul>
+  <h4>【堕天使 Fallen Angels】</h4>
+  <ul>
+    <li>古时违背古誓约、离开高原的守望者的后代</li>
+    <li>人数少，地位高，七大家族和七十二印的贵族大多有他们的血统</li>
+    <li>可能还记得被凿去的那个名字</li>
+    <li>和西边的天使有血仇</li>
+  </ul>
+  <h4>【古魔 Elder Demons】</h4>
+  <ul>
+    <li>恶魔里最古老的一支，是这片土地上原生的恶魔，比守望者降下更早</li>
+    <li>本土几乎已经绝迹，主支原在赫斯珀洛斯，随王国覆灭几乎断绝</li>
+    <li>诸邦的贵族多少带着古魔的血，但已经不说古魔原生语</li>
+  </ul>
+  <h4>【少数】</h4>
+  <ul>
+    <li>魔裔和半魔（Cambion）</li>
+    <li>残存的人类聚落</li>
+    <li>其他流民</li>
+  </ul>
+</article>
+
+<!-- 灰潮自由港 -->
+<article class="nation" id="graytide">
+  <h3>灰潮自由港</h3>
+  <span class="ename">Port Graytide</span>
+
+  <span class="label">地理风貌与气候</span>
+  <p class="geo">位于大陆西南端，最靠南，受海洋影响最深。深水冰蚀峡湾里常年海雾弥漫，岩壁陡峭。峡湾又窄又长，大船只能排成一列进港。水下暗礁、潮流和冰蚀深沟交错，起雾时没有人鱼引航几乎一定会触礁。气候湿冷但温和，冬天不封冻。这里是通往魔族主大陆唯一的不冻深水良港，大型舰队只能在这里登陆。两岸潮间带还留着人鱼古城的遗址：被海水淹没的石阶、海蚀洞里的墓穴，以及废弃的圣所。</p>
+
+  <span class="label">政体与兴亡</span>
+  <h4>【政体】</h4>
+  <p>多族商会自治</p>
+  <h4>【立国根基】</h4>
+  <ul>
+    <li>扼守通往魔族主大陆唯一的不冻深水良港</li>
+    <li>向极渊和魔族两边收高额关税，替双方中转走私货和情报，以此维持中立</li>
+  </ul>
+  <h4>【覆灭】</h4>
+  <ul>
+    <li>蓝起兵后第一时间封锁港口，凿沉不肯降的商船，扣下其余船只和水手</li>
+    <li>魔族大舰队的航道就此断了，蓝也有了自己的舰队</li>
+  </ul>
+  <h4>【战后】</h4>
+  <p>灰潮名义上仍是商会自治，实权却在蓝派驻的港督和驻港龙军手里。</p>
+  <p>为了稳住港口，蓝没有动用言灵，而是和人鱼订约：废除上岸禁令，归还人鱼的祖地（古城、墓地和圣所），潮间带和峡湾浅海归人鱼管辖，引航改为有偿。人鱼从此只给极渊的船引航，起雾时还会把敌船引上暗礁。这份约定之所以稳固，是因为魔族出得起金子，却给不了极渊的土地。</p>
+  <p>此后百年，灰潮从未失守。一是登陆点只有一个，雾中没人引航，渡洋补给线又长，而龙在开阔海面上占优势。二是魔族的主要对手是西边的天使，北线只是次要战场，这也是红的王城陷落时魔族没有出兵的原因。三是魔族是各族联盟，谁都不愿意先出兵送死，部分商团还靠封锁下的走私赚钱。不过封锁同样挡住了龙族南下。</p>
+
+  <span class="label">种族分布</span>
+  <dl class="folk">
+    <dt>统治</dt><dd>名义上仍是多族商会自治，实权在蓝派驻的港督和驻港龙军手里。</dd>
+    <dt>主体</dt><dd>兽裔（狐裔商人，狼裔、熊裔水手）、地渊族造船匠。</dd>
+    <dt>原住民</dt><dd>人鱼，在水下引航，起雾时靠雾钟召唤。几千年前，他们被极光精灵的先民赶下水，禁止上岸。雾钟原本是精灵征召人鱼服役的器物，龙族沿用了旧制，直到蓝废除禁令。现在雾钟成了雇佣的信号。</dd>
+    <dt>少数</dt><dd>逃亡的龙裔贵族；龙血者（这里没人追问血统）；脱离氏族的极光精灵，做情报商，和人鱼有世仇；恶魔商团，人少钱多，其中一部分人私下希望封锁一直持续下去。</dd>
+  </dl>
+</article>
+
+<!-- 海布拉希尔群岛 -->
+<article class="nation" id="isles">
+  <h3>海布拉希尔群岛</h3>
+  <span class="ename">Uí Bhreasail</span>
+
+  <span class="label">地理风貌与气候</span>
+  <p class="geo">在灰潮以北、西海岸外，是一串火山岛，也是那条火山地脉在海底的延伸。岛上有黑沙滩、玄武岩崖和苔原，温泉和间歇泉常年冒着蒸汽，和海雾混在一起，整片群岛终年隐在雾里。气候凉湿多风，冬天严寒。地热让几处浅湾不封冻，但水太浅，大船进不来。岛上的淡水温泉是海峡上唯一的淡水来源。</p>
+
+  <span class="label">政体与兴亡</span>
+  <h4>【政体】</h4>
+  <p>各岛结成的群岛联盟。</p>
+  <h4>【立国根基】</h4>
+  <p>联盟掌握淡水，为横渡海峡的船只补水，也在雾中引航。淡水卖给任何一方，群岛以此保持中立。</p>
+  <h4>【覆灭】</h4>
+  <p>这里是魔族的第二条增援路线：小船可以跳岛航行，直接在赫斯珀洛斯的海岸登陆。蓝封锁灰潮后，用扣下的船分出一支舰队夺下群岛，既断了这条路，也让自己的船队有了补给。</p>
+
+  <span class="label">种族分布</span>
+  <dl class="folk">
+    <dt>统治</dt><dd>群岛联盟。</dd>
+    <dt>主体</dt><dd>地渊族，负责守泉、修井，也知道这条地脉的秘密。岸上几乎全是地渊族，群岛实际上是地渊族的海上据点。</dd>
+    <dt>原住民</dt><dd>人鱼的一个分支，在雾中引航，和灰潮的人鱼同族。</dd>
+  </dl>
+</article>
+
+<!-- 赫斯珀洛斯 -->
+<article class="nation" id="hesperus">
+  <h3>赫斯珀洛斯王国</h3>
+  <span class="ename">Hesperus · 意译长庚王国</span>
+
+  <span class="label">地理风貌与气候</span>
+  <p class="geo">往北进入西部腹地，是黑曜石台地和死火山群，西边临海，正对 Uí Bhreasail 群岛。气候从凉爽转向寒冷，冬天有霜雪，但地下的火山热让火山灰土不会冻透，还能耕种。这里是从南方温带过渡到北方寒地的中间带，和 Uí Bhreasail、暖谷在同一条火山地脉上。</p>
+
+  <span class="label">政体与兴亡</span>
+  <h4>【国名】</h4>
+  <ul>
+    <li>赫斯珀洛斯王国 Hesperus，中文意译为长庚王国</li>
+    <li>国名就是王族的姓，意思是昏星</li>
+    <li>路西法的意思是晨星，两者是同一颗星，东有启明，西有长庚</li>
+  </ul>
+  <h4>【立国根基】</h4>
+  <p>王国是恶魔诸邦的藩属，每年进贡，替主大陆守住东面门户。魔王路西法立国时，古魔王族曾与他争位落败，世代称臣是保住宗族的代价。身为祖先的一支，却要向后来的诸邦进贡，这件事本身就是屈辱。</p>
+  <p>双方也互相看不上：诸邦嫌它古板碍事，敬而远之；它则看不起诸邦，认为七大家族不过是堕天使和古魔血脉混出来的暴发户。</p>
+  <h4>【覆灭】</h4>
+  <p>蓝封锁灰潮、夺下 Uí Bhreasail 之后，两条海路都断了，王国彻底孤立。诸邦袖手旁观，蓝的主力碾平了王庭。王族几乎死绝，红在废墟中被俘。普通角魔有的被收编，有的四散成了流民。</p>
+
+  <span class="label">种族分布</span>
+  <dl class="folk">
+    <dt>统治</dt><dd>古魔王族，也就是红的宗族，是这片土地上原生的恶魔，比守望者到来更早。他们说古魔原生语，只在宗族交谈、法典和祭祀中使用，王国覆灭后，红是世上最后一个会说这种语言的人。</dd>
+    <dt>主体</dt><dd>角魔原种，做村民、农民、矿工和士兵，守着最古老的律法，玛门家的角魔就是很早以前从这里迁出去的一支。他们说恶魔通用语，听不懂王族的祭祀语。</dd>
+    <dt>少数 <span class="note">（可选）</span></dt><dd>地渊族矿工，开采黑曜石。</dd>
+    <dt>特点</dt><dd>国土很小，几乎全是恶魔，比诸邦古老得多。</dd>
+  </dl>
+</article>
+
+<!-- 古誓圣殿国 -->
+<article class="nation" id="sanctuary">
+  <h3>古誓圣殿国</h3>
+  <span class="ename">Sanctuary of the Old Oath</span>
+
+  <span class="label">地理风貌与气候</span>
+  <p class="geo">继续往北是高原台地，海拔高，风大，一年里有大半年积雪。这里没有地热，是进入寒地后真正刺骨的第一级台阶。</p>
+
+  <span class="label">政体与兴亡</span>
+  <h4>【国名】</h4>
+  <p>古誓圣殿国（Sanctuary of the Old Oath），也叫永誓圣殿。</p>
+  <h4>【由来】</h4>
+  <p>远古时，西边的天使派了一队哨卫驻守高原，看守山下低地的古魔，这些哨卫被称为守望者。后来，守望者的首领爱上了一位出身赫斯珀洛斯王族的古魔。两人结合后引来大灾，地脉崩裂，火山喷发，如今从 Uí Bhreasail 经过暖谷一直到黑曜石台地的那条火山地脉，就是这场灾祸留下的伤疤。为了平息地火，双方立下古誓约，从此高原和低地分开。首领带着部下留在高原，在两人分别的地方建起圣殿，守着刻有誓约的古碑。守望者从此再没回过西边，西边的天使也不再承认他们。</p>
+  <h4>【古誓约】</h4>
+  <p>誓约全文从未公开。</p>
+  <h4>【誓约的古碑被凿去的名字】</h4>
+  <p>多年以后，那位首领挣开翅膀回到古魔恋人身边。他们的后代就是堕天使，也就是七大家族的血脉源头。立誓的人亲手破了誓，守望者把这看作最大的耻辱，从碑上凿去了他的名字，古魔一方也对这件事绝口不提。他叫什么、为什么违誓、灾祸的真相是什么，现在都还没定。</p>
+  <h4>【地位】</h4>
+  <p>首领走后，剩下的守望者仍然守着誓约，一是怕地火再起，二是除了守碑，他们已经没有别的身份。圣殿对外自称神圣中立，不参战，也不结盟，因此受各方敬畏。他们靠朝圣者的供奉和各国的岁贡过活，短暂的夏天在高原草甸上放牧。</p>
+  <h4>【覆灭】</h4>
+  <p>北上必须经过这片高原，蓝挑在雪化后的短夏出兵，用重骑兵踏平了圣殿。这是第一次有人对圣殿动兵，各方都很震惊，却没有一方出手。守望者最后怎样、古碑落到了谁手里，现在还没定。</p>
+
+  <span class="label">种族分布</span>
+  <dl class="folk">
+    <dt>唯一居民</dt><dd>守望者（伊林族），类天使，翅膀不能飞。神职、卫队、档案守者都由内部阶层担任，不接纳外族。</dd>
+    <dt>流动人口</dt><dd>各族朝圣者。</dd>
+  </dl>
+</article>
+
+<!-- 凛南公国 -->
+<article class="nation" id="rimegale">
+  <h3>凛南公国</h3>
+  <span class="ename">Principality of South Rimegale</span>
+
+  <span class="label">地理风貌与气候</span>
+  <p class="geo">在最北边，位于凛风山口南麓的山前谷地，背靠山口，是进入龙庭腹地前最后一片平地。北风从山口灌下来，冬天漫长严寒，土地接近永冻。再往北就是极渊帝国的永冻核心。</p>
+
+  <span class="label">政体与兴亡</span>
+  <h4>【政体】</h4>
+  <p>龙裔公族统治</p>
+  <h4>【立国根基】</h4>
+  <p>守着凛风山口的南大门，靠收过路费在帝国和外部势力之间周旋</p>
+  <h4>【覆灭】</h4>
+  <ul>
+    <li>收了蓝的钱，答应放行，暗地里却给王都送信</li>
+    <li>蓝屠了城，封了关口</li>
+  </ul>
+  <h4>【战后】</h4>
+  <p>蓝随后攻破凛风山口，几周内兵临王都</p>
+
+  <span class="label">种族分布</span>
+  <dl class="folk">
+    <dt>统治</dt><dd>龙裔公族，二等血统，好几代没人完整化过龙形。</dd>
+    <dt>主体</dt><dd>兽裔，狼裔做守军和关卡卫兵，雪豹裔做山民和向导，熊裔做搬运和伐木的劳力。</dd>
+  </dl>
+</article>
+
+<!-- 极渊帝国本土 -->
+<article class="nation" id="empire">
+  <h3>极渊帝国本土</h3>
+  <span class="ename">the Valdris Empire · 通用名 Niflveldi</span>
+
+  <span class="label">地理风貌与气候</span>
+  <p class="geo">帝国本土北起冰海，南抵凛风山口，是大陆的永冻高原。王都与龙庭腹地最冷。极北是冰海和霜墙，东境是雪原和雪松林。冰原之下埋着精灵古王国的巨型洞穴遗址。南境是矿区和地热带。灰潮自由港、海布拉希尔群岛、赫斯珀洛斯故地、古誓圣殿国、凛南公国这五地后来也并入了本土。</p>
+
+  <span class="label">政体与兴亡</span>
+  <h4>【政体】</h4>
+  <p>统治者是现任极渊大统领 Khaën Valdris（蓝），纯血黑龙。</p>
+  <h4>【立国根基】</h4>
+  <p>龙族的统治不只靠言灵。纯血龙本身实力强横，本体又极其庞大，在战场上几乎无人能敌。言灵只有龙族会用，其他种族既挡不住，也学不来。龙族自古以来靠这两样征服了精灵古王国，让霜巨人臣服，建立起一层压一层的血统秩序：<b>龙族 &gt; 龙裔 &gt; 龙血者 &gt; 其他种族</b>。</p>
+  <h4>【蓝的北上】</h4>
+  <p>蓝一路北上，攻破凛风山口，几周内兵临王都。</p>
+
+  <span class="label">种族分布</span>
+  <dl class="folk">
+    <dt>统治</dt><dd>纯血龙族，人数极少，寿命漫长，只有暴死才会早亡。极渊大统领从龙族中产生。龙族议事会称“龙庭 Drekaþing”，决定战争与立法。</dd>
+    <dt>贵族与官僚</dt><dd>龙裔。
+      <ul>
+        <li>雅尔 Jarl：镇守一个大区，握有兵权和税权，由大统领任免。</li>
+        <li>赫希尔 Hersir：地方领主，战时领兵。</li>
+        <li>宣法者 Lögsögumaður：负责记录和宣布龙的敕令。</li>
+        <li>继承：家主指定继承人，父亲或母亲都可以。</li>
+        <li>龙印家族：少数龙裔家族的血脉被某位纯血龙认领，只效忠那头龙本人。龙要保住他们的性命和血脉，但不负责保住官位，所以龙印和爵位互不相干。认领他们的龙一旦暴死，家族就成了“孤印家族”：旧印永不消退，庇护却没有了。别的龙可以再给他们立印，但两头在世的龙不能认领同一个人。</li>
+      </ul>
+    </dd>
+    <dt>龙血者</dt><dd>可以从军、当低阶军官，但不能拥有土地。王宫内廷总管由龙血者担任。处在社会边缘。</dd>
+    <dt>极北</dt><dd>霜巨人，驻守霜墙。</dd>
+    <dt>东境与地下</dt><dd>极光精灵，半自治，帝国从中征召暗探和咒术师。</dd>
+    <dt>南境</dt><dd>地渊族。</dd>
+    <dt>全境</dt><dd>兽裔，人口最多，以雪白毛色为吉兆，白毛者多选入王宫侍奉。按亚种分工：狼族、熊族、雪豹族从军，雪豹多充精锐与近卫；鹿族务农放牧，驾驯鹿雪橇运输；狐族经商，掌文书驿传。立下大功可成为自由民，但不能受封土地。</dd>
+    <dt>边缘</dt><dd>龙血者；人类几乎灭绝，原因不明。</dd>
+  </dl>
+</article>
+
+<!-- ==================== 二、种族索引 ==================== -->
+<h2 class="part" id="races">二、种族索引</h2>
+
+<div class="fanli">
+  <div class="t">凡例</div>
+  <ol>
+    <li><b>收录范围</b>　本表收录极渊帝国本土（含后来并入的灰潮自由港、海布拉希尔群岛、赫斯珀洛斯故地、古誓圣殿国、凛南公国）境内的主要种族。魔族主大陆的恶魔各支系另见“恶魔诸邦”一节。</li>
+    <li><b>描述的性质</b>　表中关于职业、分工和社会角色的内容，都是对该种族普遍情况的概括，反映的是多数人的倾向，不是对个体的规定。这些倾向来自地理环境、历史传统、经济条件和社会机会，跟血统没有必然联系。具体到个人，选择因人而异，与表中描述不符的个体并不少见。</li>
+    <li><b>硬性限制</b>　下面两类内容不属于上一条说的“倾向”，对所有个体都成立：
+      <ol>
+        <li>先天能力：如言灵只有纯血龙族能用，龙裔化龙困难，龙血者几乎无法化龙。</li>
+        <li>法律规定：如龙血者不得拥有土地，兽裔不得受封土地。</li>
+      </ol>
+      个人可以不走本族的常见道路，但不能免于先天条件和帝国法律的约束。</li>
+    <li><b>叙述视角</b>　表中的描述大体上是帝国社会对各种族的通行认识。这种认识带有时代和立场的局限，可能有偏见、刻板印象或者不准确的地方，不能当作对该种族的客观定论。</li>
+  </ol>
+</div>
+
+<table class="races">
+  <thead>
+    <tr><th>种族</th><th>英文（暂定）</th><th>外貌要点</th><th>主要分布</th><th>地位 / 特点</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td data-l="种族">龙族</td>
+      <td data-l="英文" class="en">Drekar</td>
+      <td data-l="外貌要点">本相是完整的龙，能化作人形</td>
+      <td data-l="主要分布">极渊王都、龙庭腹地；灰潮有驻港龙军</td>
+      <td data-l="地位 / 特点">人数极少，寿命漫长。只有龙族会用言灵，极渊大统领从龙族中产生，龙庭 Drekaþing 决定战争与立法</td>
+    </tr>
+    <tr>
+      <td data-l="种族">龙裔</td>
+      <td data-l="英文" class="en">Drekaniðjar</td>
+      <td data-l="外貌要点">人形，龙的特征很明显，样貌因人而异</td>
+      <td data-l="主要分布">王都、各大区（雅尔、赫希尔领地）、军中；凛南公族；灰潮有逃亡的龙裔贵族</td>
+      <td data-l="地位 / 特点">龙族的远古旁支，自成一族。不会言灵，很难化龙，血统越纯越容易。少数家族被纯血龙认领，成为龙印家族</td>
+    </tr>
+    <tr>
+      <td data-l="种族">龙血者</td>
+      <td data-l="英文"><span class="en">Drekablóð</span>（正式）<br>俗称 <span class="en">Hornungar</span></td>
+      <td data-l="外貌要点">长得像非龙的那一方父母，身上零星带着龙的特征</td>
+      <td data-l="主要分布">散居各地，灰潮最多；军中；王宫内廷</td>
+      <td data-l="地位 / 特点">纯血龙和其他种族的混血，按非龙一方的种族称呼。不会言灵，几乎化不成龙。可以从军、当低阶军官，但不能拥有土地。王宫内廷总管由龙血者担任</td>
+    </tr>
+    <tr>
+      <td data-l="种族">霜巨人</td>
+      <td data-l="英文" class="en">Rime-Jötnar</td>
+      <td data-l="外貌要点">身形巨大，极耐严寒</td>
+      <td data-l="主要分布">极北冰海、霜墙</td>
+      <td data-l="地位 / 特点">古老的原住民，已经臣服龙庭。
+        <ul>
+          <li><b>守卫</b>：世代驻守霜墙，战时充当攻城和破阵的重步兵。</li>
+          <li><b>筑城</b>：修建和维护霜墙、城墙和大型建筑，负责搬运巨石、凿冰岩。</li>
+          <li><b>冰海</b>：猎鲸、海象和海豹，供应鲸油、海象牙和兽皮；冬天凿开航道，在冰面上拖运。</li>
+          <li><b>向导</b>：能看懂冰层、预知暴风雪。</li>
+          <li><b>记忆</b>：靠口传长诗记得比龙族统治更早的往事。</li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
+      <td data-l="种族">极光精灵</td>
+      <td data-l="英文" class="en">Aurora Elves</td>
+      <td data-l="外貌要点">金发尖耳，容貌秀美；地下氏族发色更浅，怕光</td>
+      <td data-l="主要分布">东境雪原、雪松林；冰原地下（精灵古王国遗址）；灰潮有脱离氏族的情报商</td>
+      <td data-l="地位 / 特点">比龙族更早统治这片大陆，被征服后仍掌握学识和品味，龙族离不开他们，也一直提防他们。
+        <ul>
+          <li><b>商贸</b>：经营奢侈品、古物和珍稀材料。</li>
+          <li><b>学识</b>：修史、起草和翻译文书、教导贵族子弟，也做医者和星象师。</li>
+          <li><b>宫廷</b>：做使节、礼官、乐师，美貌和教养是他们的门面，也让他们常被当作装点。</li>
+          <li><b>工艺</b>：设计建筑、制作珠宝和精细器物。</li>
+          <li><b>咒术与暗探</b>：帝国从他们当中征召。</li>
+        </ul>
+        地表氏族多做商贸和宫廷事务，地下氏族多做咒术、守护遗址。先民曾把人鱼赶下海，两族至今有世仇
+      </td>
+    </tr>
+    <tr>
+      <td data-l="种族">兽裔</td>
+      <td data-l="英文" class="en">Beastkin</td>
+      <td data-l="外貌要点">毛发丰厚的直立兽人</td>
+      <td data-l="主要分布">遍布全境；凛南和灰潮的主体居民；白毛者多在王宫</td>
+      <td data-l="地位 / 特点">人口最多。狼、熊、雪豹从军，雪豹多充精锐与近卫；鹿族务农放牧、驾驯鹿雪橇；狐族经商、掌文书驿传。以雪白毛色为吉兆。</td>
+    </tr>
+    <tr>
+      <td data-l="种族">地渊族</td>
+      <td data-l="英文" class="en">Deepfolk</td>
+      <td data-l="外貌要点">矮壮，皮肤像岩石，身上有发光的矿脉纹，体温偏高</td>
+      <td data-l="主要分布">南境矿区与地热带；Uí Bhreasail（主体）；灰潮造船坞；赫斯珀洛斯故地黑曜石矿（可选）</td>
+      <td data-l="地位 / 特点">矿工和工匠，能感知地脉，也知道火山地脉的秘密。在群岛守泉、修井，管岸上</td>
+    </tr>
+    <tr>
+      <td data-l="种族">人鱼</td>
+      <td data-l="英文" class="en">Merfolk</td>
+      <td data-l="外貌要点">下半身是鱼尾，栖居水中。大多数已经适应水，不愿上岸；少数会魔法的人能上岸。</td>
+      <td data-l="主要分布">灰潮峡湾与潮间带祖地（古城、墓地、圣所）；Uí Bhreasail 海域</td>
+      <td data-l="地位 / 特点">原住民，两地是同族。
+        <ul>
+          <li><b>引航</b>：雾中带路，只为极渊引航。</li>
+          <li><b>海防</b>：把敌船引上暗礁，在峡湾口和外海巡哨，是灰潮的水下防线。</li>
+          <li><b>商贸</b>：管辖潮间带和浅海，收引航费、泊位费，买卖珍珠、珊瑚和打捞货物，也做水下情报，和精灵情报商是对头。</li>
+          <li><b>劳作</b>：拖船、修船底、清航道、捕鱼采藻。</li>
+          <li><b>上岸</b>：一百年前 Khaën Valdris 废除禁令、归还祖地，人鱼从此开始慢慢尝试上岸，在潮间带晾鱼、晒藻、熬盐，古城石阶渐成集市，年轻一代更愿意上岸。</li>
+        </ul>
+        从前被雾钟强征，现在改为有偿。约定是和蓝本人订的
+      </td>
+    </tr>
+    <tr>
+      <td data-l="种族">角魔原种</td>
+      <td data-l="英文" class="en">Horned Demons</td>
+      <td data-l="外貌要点">—</td>
+      <td data-l="主要分布">赫斯珀洛斯故地；部分四散为流民</td>
+      <td data-l="地位 / 特点">恶魔，守着最古老的律法，说恶魔通用语。玛门家的角魔是很早以前从这里迁出去的一支。王国覆灭后有的被收编，有的流散</td>
+    </tr>
+    <tr>
+      <td data-l="种族">古魔</td>
+      <td data-l="英文" class="en">Elder Demons</td>
+      <td data-l="外貌要点">—</td>
+      <td data-l="主要分布">原为赫斯珀洛斯王族；现在只剩红一人（被俘）</td>
+      <td data-l="地位 / 特点">这片土地上原生的恶魔，比守望者降下更早。红是世上最后一个会说古魔原生语的人</td>
+    </tr>
+    <tr>
+      <td data-l="种族">守望者<br>（伊林族）</td>
+      <td data-l="英文" class="en">Irin / The Watchers</td>
+      <td data-l="外貌要点">类天使，翅膀不能飞</td>
+      <td data-l="主要分布">古誓圣殿废墟（留守者）；其余下落不明</td>
+      <td data-l="地位 / 特点">远古时由西边的天使派来看守古魔，守着古誓约的古碑。不接纳外族，违誓者的后代成了堕天使。圣殿被 Khaën Valdris 踏平后，一部分人留在废墟，照旧祈祷、守誓、接待朝圣者，像一块被包围的小圣地；另一部分人下落不明。古碑下落待定</td>
+    </tr>
+    <tr>
+      <td data-l="种族">人类</td>
+      <td data-l="英文" class="en">Humans</td>
+      <td data-l="外貌要点">—</td>
+      <td data-l="主要分布">零星残存</td>
+      <td data-l="地位 / 特点">几乎灭绝，原因不明</td>
+    </tr>
+  </tbody>
+</table>
+
+<footer>极渊大陆设定集</footer>
+
+</div>
+</body>
+</html>
+
